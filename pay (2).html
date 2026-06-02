@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SpeedoLoan – Fast Repayment Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f3f4f6;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* Header gradient */
+        .header {
+            background: linear-gradient(135deg, #F95706 0%, #FF9D2F 100%);
+            padding: 32px 20px 70px;
+            text-align: center;
+            border-bottom-left-radius: 32px;
+            border-bottom-right-radius: 32px;
+        }
+
+        .logo-box img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            background: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        .title {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            margin-top: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            font-size: 15px;
+            margin-top: 8px;
+        }
+
+        .portal-line {
+            font-weight: 600;
+            font-size: 13px;
+            background: rgba(255,255,255,0.2);
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 50px;
+            margin-top: 14px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Card */
+        .card {
+            width: 90%;
+            margin: -40px auto 0;
+            background: white;
+            border-radius: 28px;
+            padding: 28px 20px;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+        }
+
+        .btn-primary {
+            background: linear-gradient(95deg, #F95706, #FF8A2B);
+            border: none;
+            width: 100%;
+            padding: 16px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 14px rgba(249,87,6,0.3);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.97);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #F95706;
+            width: 100%;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 600;
+            color: #F95706;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 14px;
+            color: #1f2937;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 20px;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #F95706;
+            box-shadow: 0 0 0 3px rgba(249,87,6,0.1);
+        }
+
+        .upi-box {
+            background: #FFF4ED;
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .upi-id {
+            background: white;
+            border: 2px dashed #F95706;
+            border-radius: 16px;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #F95706;
+            word-break: break-all;
+            margin: 15px 0;
+        }
+
+        .copy-btn {
+            background: #16a34a;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px 25px;
+            border-top: 1px solid #f0f0f0;
+            margin-top: 20px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #F95706;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        /* Popup */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .popup-content {
+            background: white;
+            max-width: 400px;
+            margin: 20px;
+            padding: 28px;
+            border-radius: 32px;
+            position: relative;
+            color: #1f2937;
+        }
+
+        .close-popup {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .small-note {
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 480px) {
+            .title { font-size: 28px; }
+            .logo-box img { width: 85px; height: 85px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="logo-box">
+            <img src="https://speedoloan.gt.tc/wp-content/uploads/2026/05/speedo.png" alt="SpeedoLoan" onerror="this.src='https://via.placeholder.com/100?text=SL'">
+        </div>
+        <div class="title">SpeedoLoan</div>
+        <div class="subtitle">Fast & Secure Repayment</div>
+        <div class="portal-line">Customer Repayment Portal</div>
+    </div>
+
+    <div class="card">
+        <button class="btn-primary" id="payNowBtn">💳 Pay Now</button>
+        <button class="btn-outline" id="rbiNoticeBtn">📢 RBI Guidelines</button>
+
+        <div id="formContainer" style="display: none; margin-top: 24px;">
+            <div class="form-group">
+                <label>📱 Mobile Number</label>
+                <input type="tel" id="mobile" maxlength="10" placeholder="10-digit mobile" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+            </div>
+            <div class="form-group">
+                <label>💰 Amount (₹)</label>
+                <input type="number" id="amount" placeholder="Enter amount">
+            </div>
+            <button class="btn-primary" id="submitPaymentBtn" style="background: #F95706;">Proceed to UPI</button>
+        </div>
+
+        <div id="upiBox" class="upi-box">
+            <p>🔐 Pay using this UPI ID</p>
+            <div class="upi-id" id="upiText">ramgandhar@fam</div>
+            <button class="copy-btn" id="copyUpiBtn">📋 Copy UPI ID</button>
+            <div class="small-note">Copy the UPI ID and pay via any UPI app (Google Pay, PhonePe, Paytm, etc.)</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-links">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Apply Loan</a>
+        </div>
+        <p style="font-size: 11px; color: #aaa; margin-top: 20px;">© 2025 SpeedoLoan | RBI Registered</p>
+    </div>
+</div>
+
+<!-- RBI Notice Popup -->
+<div id="noticePopup" class="popup">
+    <div class="popup-content">
+        <span class="close-popup" id="closePopupBtn">&times;</span>
+        <h3 style="color:#F95706;">RBI OFFICIAL NOTICE</h3>
+        <p><strong>Attention:</strong> As per new RBI guidelines, all outstanding credit amounts must be settled immediately.</p>
+        <ul style="margin: 15px 0 0 20px; list-style: disc;">
+            <li>Clear overdue loan amount</li>
+            <li>Settle applicable late fees</li>
+            <li>Follow the UPI payment process</li>
+        </ul>
+        <p style="margin-top: 16px;"><strong>New loan offer:</strong> Up to ₹1,00,000 | 90 days tenure</p>
+    </div>
+</div>
+
+<script>
+    // Show the mobile/amount form
+    document.getElementById('payNowBtn').onclick = () => {
+        document.getElementById('formContainer').style.display = 'block';
+        document.getElementById('payNowBtn').style.display = 'none';
+    };
+
+    // RBI notice popup
+    document.getElementById('rbiNoticeBtn').onclick = () => {
+        document.getElementById('noticePopup').style.display = 'flex';
+    };
+    document.getElementById('closePopupBtn').onclick = () => {
+        document.getElementById('noticePopup').style.display = 'none';
+    };
+    window.onclick = (e) => {
+        if (e.target === document.getElementById('noticePopup')) {
+            document.getElementById('noticePopup').style.display = 'none';
+        }
+    };
+
+    // Handle payment: validate and show UPI box (no backend)
+    document.getElementById('submitPaymentBtn').onclick = () => {
+        const mobile = document.getElementById('mobile').value.trim();
+        const amount = document.getElementById('amount').value.trim();
+
+        if (!mobile || mobile.length !== 10) {
+            alert("Please enter a valid 10-digit mobile number.");
+            return;
+        }
+        if (!amount || isNaN(amount) || parseFloat(amount) <= 0) {
+            alert("Please enter a valid amount.");
+            return;
+        }
+
+        // (Optional) store locally if you want – but for now just show UPI
+        // You could save to localStorage if needed:
+        // localStorage.setItem('lastRepayment', JSON.stringify({mobile, amount, date: new Date()}));
+        
+        // Show UPI box
+        document.getElementById('upiBox').style.display = 'block';
+        // Smooth scroll
+        document.getElementById('upiBox').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // Copy UPI to clipboard
+    document.getElementById('copyUpiBtn').onclick = () => {
+        const upiText = document.getElementById('upiText').innerText;
+        if (!upiText || upiText === 'Loading...') {
+            alert("UPI ID not ready.");
+            return;
+        }
+        navigator.clipboard.writeText(upiText)
+            .then(() => alert("✅ UPI ID copied: " + upiText))
+            .catch(() => {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = upiText;
+                document.body.appendChild(textarea);
+                textarea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textarea);
+                alert("✅ UPI ID copied (manual fallback)");
+            });
+    };
+</script>
+</body>
+</html>
